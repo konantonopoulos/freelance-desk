@@ -11,7 +11,13 @@ export function hoursToMinutes(hours: number): number {
 
 // Round per entry so the displayed amounts add up to the total.
 export function entryEarningsCents(entry: Pick<WorkEntry, 'durationMinutes' | 'hourlyRateEur'>): number {
-  return Math.round(entry.durationMinutes * entry.hourlyRateEur * 100 / 60);
+  const { durationMinutes, hourlyRateEur } = entry;
+  // Use integer cents so a half-cent can't drift below the rounding threshold.
+  // Keep any extra decimal places in saved rates until the final rounding.
+  const decimals = hourlyRateEur.toString().split('.')[1]?.length ?? 0;
+  const unitsPerCent = 10 ** Math.max(0, decimals - 2);
+  const hourlyRateUnits = Math.round(hourlyRateEur * (100 * unitsPerCent));
+  return Math.round(durationMinutes * hourlyRateUnits / (60 * unitsPerCent));
 }
 
 export function totalEarningsCents(entries: ReadonlyArray<WorkEntry>): number {

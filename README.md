@@ -25,28 +25,26 @@ Editing and deleting entries are not supported yet. There is no backend or payme
 
 ## Run locally
 
-Node.js 24 is recommended; Node.js 22.12+ is also supported. The `.nvmrc` file specifies the Node version used during development.
+Use Node.js 22.16.0 with npm on Linux or macOS. This matches `.nvmrc`. Node.js 24 is also supported.
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
 Open http://localhost:4200. Add a project and then create an entry in the **Work log**, or load the sample data from the empty overview page.
 
-To run the tests and production build:
+Run the unit tests and production build together.
 
 ```bash
 npm run check
 ```
 
-If npm fails during dependency resolution, `npm install --legacy-peer-deps` is a workaround for the installation issue seen with npm 11.19.0. No paid services are needed to run the application.
-
 ## Data storage
 
 Projects and work entries are stored locally in the browser under the `freelance-desk-data-v1` key. They remain available after a page refresh, but they are not shared across browsers or backed up. Clearing the browser's site data will remove them.
 
-The earnings shown in the app are calculated from logged hours and the hourly rate saved with each entry. They are estimates before taxes and fees, not a record of payments received.
+FreelanceDesk uses the minutes and hourly rate saved with each entry. It rounds each amount to the nearest cent, with half cents rounded up, then adds the rounded amounts. The totals estimate gross earnings before taxes and fees. The app does not track payments received.
 
 The repository includes fictional examples only. There are no real work records or customer details in the sample data.
 
